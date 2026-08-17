@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infrastructure Active Directory - Portfolio</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projet.css">
+</head>
+<body>
+
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">Bkn.dev</a>
+    <ul class="nav-liens">
+      <li><a href="index.html#projets">← Retour</a></li>
+    </ul>
+  </nav>
+
+  <header class="projet-hero">
+    <p class="hero-tag">Administration Windows Server</p>
+    <h1 class="section-titre" style="font-size: 64px;">Déploiement d'un domaine Active Directory</h1>
+    <p class="apropos-texte" style="max-width: 800px;">
+      Mise en place d'un contrôleur de domaine sous Windows Server 2022, dans un environnement virtualisé, avec organisation des utilisateurs, des groupes et d'un espace de fichiers partagé.
+    </p>
+  </header>
+
+  <main>
+
+    <!-- SECTION 1 : PROMOTION DU SERVEUR -->
+    <section class="projet-section">
+      <p class="section-label">01 / Mise en place du contrôleur de domaine</p>
+      <h2 class="projet-titre" style="font-size: 32px; margin-bottom: 16px;">Installation d'AD DS et promotion du serveur</h2>
+      <ul class="projet-liste">
+        <li>Configuration réseau du serveur en adresse IP statique, avec le DNS pointé sur lui-même.</li>
+        <li>Ajout du rôle Active Directory Domain Services, puis promotion en contrôleur de domaine pour le domaine Marielle.local.</li>
+      </ul>
+
+      <div class="media-container">
+        <img src="files/ad-tableau-bord.jpg" alt="Gestionnaire de serveur, tableau de bord" class="projet-media">
+        <p class="media-caption">Gestionnaire de serveur une fois le rôle AD DS installé.</p>
+      </div>
+
+      <div class="media-container">
+        <img src="files/ad-domaine-racine.jpg" alt="Utilisateurs et ordinateurs Active Directory, domaine Marielle.local" class="projet-media">
+        <p class="media-caption">Le domaine Marielle.local, visible dans la console Utilisateurs et ordinateurs Active Directory.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 2 : UTILISATEURS ET GROUPES -->
+    <section class="projet-section">
+      <p class="section-label">02 / Utilisateurs, groupes et unités d'organisation</p>
+      <h2 class="projet-titre" style="font-size: 32px; margin-bottom: 16px;">Structuration de l'annuaire</h2>
+      <p class="apropos-texte">
+        Création d'une unité d'organisation dédiée (« stagiaire »), avec les comptes utilisateurs qui vont dedans. L'idée : pouvoir gérer les droits par groupe plutôt que compte par compte.
+      </p>
+
+      <div class="media-container">
+        <img src="files/ad-ou-utilisateurs.jpg" alt="Unité d'organisation stagiaire avec les utilisateurs associés" class="projet-media">
+        <p class="media-caption">L'unité d'organisation « stagiaire » et les comptes utilisateurs qu'elle contient.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 3 : SERVEUR DE FICHIERS -->
+    <section class="projet-section">
+      <p class="section-label">03 / Partage de fichiers</p>
+      <h2 class="projet-titre" style="font-size: 32px; margin-bottom: 16px;">Ajout du rôle Serveur de fichiers</h2>
+      <p class="apropos-texte">
+        Installation du rôle Fichiers et stockage, création d'un dossier partagé accessible depuis le réseau, et réglage des droits d'accès à deux niveaux : autorisations de partage et permissions NTFS.
+      </p>
+
+      <div class="media-container">
+        <img src="files/ad-partage-reseau.jpg" alt="Dossiers partagés visibles depuis le réseau" class="projet-media">
+        <p class="media-caption">Les dossiers partagés du serveur (SYSVOL, NETLOGON, Partage) vus depuis le réseau.</p>
+      </div>
+
+      <div class="media-container">
+        <img src="files/ad-partage-avance.jpg" alt="Fenêtre de partage avancé du dossier Partage" class="projet-media">
+        <p class="media-caption">Configuration du partage avancé, avec le chemin réseau \\SRV-AD\Partage.</p>
+      </div>
+
+      <div class="media-container">
+        <img src="files/ad-autorisations-partage.jpg" alt="Autorisations du partage" class="projet-media">
+        <p class="media-caption">Autorisations au niveau du partage réseau, en lecture pour tout le monde.</p>
+      </div>
+
+      <div class="media-container">
+        <img src="files/ad-securite-partage.jpg" alt="Autorisations de sécurité NTFS sur le dossier Partage" class="projet-media">
+        <p class="media-caption">En parallèle, les permissions NTFS sur le dossier, réglées par groupe et par utilisateur.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="projet-footer">
+    <a href="index.html" class="btn-retour">← Retour à la page d'accueil</a>
+  </footer>
+
+  <!-- Zoom plein écran sur clic, comme sur les autres pages projets -->
+  <div id="image-viewer" class="image-viewer">
+    <span class="viewer-close">&times;</span>
+    <img class="viewer-content" id="viewer-img" alt="Zoom capture Active Directory">
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>

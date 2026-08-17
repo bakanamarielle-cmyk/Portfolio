@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Base de données SQL - Portfolio</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projet.css">
+</head>
+<body>
+
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">Bkn.dev</a>
+    <ul class="nav-liens">
+      <li><a href="index.html#projets">← Retour</a></li>
+    </ul>
+  </nav>
+
+  <header class="projet-hero">
+    <p class="hero-tag">Gestion & Modélisation de Données</p>
+    <h1 class="section-titre" style="font-size: 64px;">Système de gestion des notes : gestionnote</h1>
+    <p class="apropos-texte" style="max-width: 800px;">
+      Conception, modélisation et implémentation sous environnement relationnel d'une base de données de suivi académique, incluant la gestion des contraintes d'intégrité et l'optimisation des requêtes.
+    </p>
+  </header>
+
+  <main>
+    
+    <!-- SECTION 1 : MODÉLISATION ET SCHEMA -->
+    <section class="projet-section">
+      <p class="section-label">01 / Modélisation relationnelle</p>
+      <h2 class="projet-titre" style="font-size: 32px; margin-bottom: 16px;">Modèle Conceptuel et Logique (MCD / MLD)</h2>
+      <p class="apropos-texte">
+        L'architecture de la base de données est normalisée afin d'éviter toute redondance. Elle repose sur quatre entités clés interconnectées par des clés étrangères avec des suppressions et mises à jour en cascade.
+      </p>
+      
+      <!-- Conteneur d'image : Idéalement elle mettra ici une capture du dictionnaire des données ou du schéma phpMyAdmin -->
+      <div class="media-container">
+        <img src="files/schema-mcd-gestionnote.png" alt="Schéma relationnel phpMyAdmin" class="projet-media">
+        <p class="media-caption">Figure 2.0 : Vue des liaisons et intégrités référentielles entre les tables de l'application.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 2 : STRUCTURE DDL ET ENTRÉES -->
+    <section class="projet-section">
+      <p class="section-label">02 / Structure DDL & Injection de Données</p>
+      <h2 class="projet-titre" style="font-size: 32px; margin-bottom: 16px;">Création des tables et gestion des contraintes</h2>
+      <p class="apropos-texte">
+        Voici un extrait du script de définition des données (DDL) utilisé pour générer la table de jointure <code>Composer</code>, ainsi que les contraintes d'intégrité référentielles associées.
+      </p>
+
+      <!-- Émulation de la structure du dump fourni -->
+      <div class="console-wrapper">
+        <div class="console-header">
+          <div class="console-dot" style="background-color: #ff5f56;"></div>
+          <div class="console-dot" style="background-color: #ffbd2e;"></div>
+          <div class="console-dot" style="background-color: #27c93f;"></div>
+          <span class="console-title">gestionnote_dump.sql</span>
+        </div>
+        <pre class="console-block"><code><span class="console-comment">-- Structure de la table `Composer` contenant les notes d'examens</span>
+CREATE TABLE `Composer` (
+  `Matricule` varchar(20) NOT NULL,
+  `NumEp` varchar(20) NOT NULL,
+  `Note` decimal(5,2) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+<span class="console-comment">-- Ajout des clés primaires et index de recherche</span>
+ALTER TABLE `Composer`
+  ADD PRIMARY KEY (`Matricule`,`NumEp`),
+  ADD KEY `NumEp` (`NumEp`);
+
+<span class="console-comment">-- Application des contraintes d'intégrité (Clés Étrangères)</span>
+ALTER TABLE `Composer`
+  ADD CONSTRAINT `composer_ibfk_1` FOREIGN KEY (`Matricule`) REFERENCES `Etudiant` (`Matricule`),
+  ADD CONSTRAINT `composer_ibfk_2` FOREIGN KEY (`NumEp`) REFERENCES `Epreuve` (`NumEp`);</code></pre>
+      </div>
+    </section>
+
+    <!-- SECTION 3 : EXTRACTION / EXEMPLE D'UN REQUÊTAGE COMPLEXE -->
+    <section class="projet-section">
+      <p class="section-label">03 / Requêtage et Exploitation</p>
+      <h2 class="projet-titre" style="font-size: 32px; margin-bottom: 16px;">Extraction et croisement via jointures SQL multiples</h2>
+      <p class="apropos-texte">
+        Pour rendre l'infrastructure utile au corps enseignant, j'ai développé des requêtes avancées (<code>INNER JOIN</code>, fonctions d'agrégation) permettant de calculer automatiquement les performances par matière.
+      </p>
+
+      <div class="console-wrapper">
+        <div class="console-header">
+          <span class="console-title">MySQL_Terminal (Calcul des résultats par étudiant)</span>
+        </div>
+        <pre class="console-block"><code><span class="console-comment">-- Requête d'extraction des notes détaillées par matière</span>
+SELECT Etudiant.Nom, Etudiant.Prenom, Matiere.Libelle, Composer.Note
+FROM Composer
+INNER JOIN Etudiant ON Composer.Matricule = Etudiant.Matricule
+INNER JOIN Epreuve ON Composer.NumEp = Epreuve.NumEp
+INNER JOIN Matiere ON Epreuve.CodeMat = Matiere.CodeMat;</code></pre>
+      </div>
+
+      <!-- Exemple d'affichage vivant du résultat sous forme de tableau CLI -->
+      <p class="apropos-texte" style="margin-top: 24px;">Résultat de la requête de croisement sur le jeu de données test :</p>
+      <div class="console-wrapper" style="margin-top: 12px; background-color: #0d0e0f;">
+        <pre class="console-block" style="color: #ffbd2e;"><code>+---------+----------+---------------+-------+
+
+| Nom     | Prenom   | Libelle       | Note  |
++---------+----------+---------------+-------+
+
+| Bakana  | Marielle | Mathématiques | 14.50 |
+| Bakana  | Marielle | SVT           | 17.00 |
++---------+----------+---------------+-------+
+2 rows in set (0.00 sec)</code></pre>
+      </div>
+
+      <!-- Bouton de téléchargement du script réel de la cliente -->
+      <div class="action-box">
+        <h3 class="projet-titre" style="font-size: 20px;">Auditer le code source SQL</h3>
+        <p class="apropos-texte" style="margin-bottom: 0;">Le dump complet de la base de données (structures, index et jeux d'essais) est disponible au téléchargement.</p>
+        <a href="files/gestionnote.sql" download class="btn-action">📄 Télécharger le script complet .SQL</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="projet-footer">
+    <a href="index.html" class="btn-retour">← Retour à la page d'accueil</a>
+  </footer>
+
+  <!-- Conteneur plein écran pour le zoom (Masqué par défaut) -->
+<div id="image-viewer" class="image-viewer">
+  <span class="viewer-close">&times;</span>
+  <img class="viewer-content" id="viewer-img" alt="Zoom schéma technique">
+</div>
+
+ <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infrastructure Réseau Évolutive - Portfolio</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"> 
+  <link rel="stylesheet" href="projet.css">
+</head>
+<body>
+
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">Bkn.dev</a>
+    <ul class="nav-liens">
+      <li><a href="index.html#projets">← Retour</a></li>
+    </ul>
+  </nav>
+
+  <header class="projet-hero">
+    <p class="hero-tag">Ingénierie Réseau & Architecture Multi-Labs</p>
+    <h1 class="section-titre" style="font-size: 64px;">Conception d’un réseau d'entreprise segmenté</h1>
+    <p class="apropos-texte" style="max-width: 800px;">
+      Étude de cas complète portant sur la création, le déploiement et la validation d'une infrastructure réseau d'entreprise distribuée à travers 3 maquettes itératives sous Cisco Packet Tracer.
+    </p>
+  </header>
+
+  <main>
+    
+    <!-- SECTION 1 : LES TRAVAUX / MULTI-FICHIERS .PKT -->
+    <section class="projet-section">
+      <p class="section-label">01 / Livrables & Évolution de l'architecture</p>
+      <h2 class="projet-titre" style="font-size: 32px; margin-bottom: 16px;">Une approche par jalons techniques (Labs)</h2>
+      <p class="apropos-texte">
+        Ce projet ne se résume pas à un seul fichier. L'architecture a été construite et validée par blocs fonctionnels autonomes pour isoler et corriger les incidents à chaque étape.
+      </p>
+
+      <div class="labs-grid">
+        
+        <!-- Lab 1 -->
+        <div class="lab-card">
+          <div class="lab-status">Phase 1</div>
+          <h3>Commutation & VLANs</h3>
+          <p>Mise en place de la topologie physique, création des domaines de diffusion (VLAN 10, 20, 30) et liaisons Trunk (802.1Q).</p>
+          <a href="fichiers/phase1-commutation-vlan.pkt" download class="btn-lab-download">Télécharger le Lab 1 (.pkt)</a>
+        </div>
+
+        <!-- Lab 2 -->
+        <div class="lab-card">
+          <div class="lab-status">Phase 2</div>
+          <h3>Routage & Services</h3>
+          <p>Intégration du routeur (Router-on-a-stick), configuration des sous-interfaces, et déploiement des serveurs DHCP et DNS centraux.</p>
+          <a href="fichiers/phase2-routage-services.pkt" download class="btn-lab-download">Télécharger le Lab 2 (.pkt)</a>
+        </div>
+
+        <!-- Lab 3 -->
+        <div class="lab-card">
+          <div class="lab-status">Phase 3</div>
+          <h3>Sécurisation & Recette</h3>
+          <p>Durcissement des commutateurs, restriction des accès administratifs (SSH), application d'ACLs et tests de charge ICMP finaux.</p>
+          <a href="fichiers/phase3-architecture-finale.pkt" download class="btn-lab-download">Télécharger le Lab 3 (.pkt)</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 2 : PLAN D'ADRESSAGE IP (TABLEAU TECHNIQUE) -->
+    <section class="projet-section">
+      <p class="section-label">02 / Plan d'adressage IP</p>
+      <h2 class="projet-titre" style="font-size: 32px; margin-bottom: 16px;">Segmentation et découpage des sous-réseaux</h2>
+      <p class="apropos-texte">
+        Afin de rationaliser l'attribution des adresses et optimiser l'espace réseau, la plage principale <strong>192.168.10.0/24</strong> a été segmentée pour répondre aux besoins d'évolution de chaque service.
+      </p>
+
+      <div class="table-wrapper">
+        <table class="network-table">
+          <thead>
+            <tr>
+              <th>Service / Zone</th>
+              <th>ID Réseau</th>
+              <th>Masque / CIDR</th>
+              <th>Passerelle (Gateway)</th>
+              <th>Plage DHCP active</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="table-tag">VLAN 10</span> Administration</td>
+              <td>192.168.10.0</td>
+              <td>255.255.255.192 (/26)</td>
+              <td>192.168.10.62</td>
+              <td>192.168.10.1 - 192.168.10.50</td>
+            </tr>
+            <tr>
+              <td><span class="table-tag">VLAN 20</span> Production / R&D</td>
+              <td>192.168.10.64</td>
+              <td>255.255.255.192 (/26)</td>
+              <td>192.168.10.126</td>
+              <td>192.168.10.65 - 192.168.10.120</td>
+            </tr>
+            <tr>
+              <td><span class="table-tag">VLAN 30</span> Invités (Guest)</td>
+              <td>192.168.10.128</td>
+              <td>255.255.255.128 (/25)</td>
+              <td>192.168.10.254</td>
+              <td>192.168.10.129 - 192.168.10.200</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 3 : TESTS DE CONNECTIVITÉ ET AUDIT -->
+    <section class="projet-section">
+      <p class="section-label">03 / Matrice de tests & Résolution d'incidents</p>
+      <h2 class="projet-titre" style="font-size: 32px; margin-bottom: 16px;">Validation de la connectivité (Matrice ICMP)</h2>
+      <p class="apropos-texte">
+        La phase de recette technique exigeait que le trafic inter-VLAN soit opérationnel pour l'Administration et la R&D, tandis que le réseau Invités devait uniquement accéder à la passerelle internet (isolation totale).
+      </p>
+
+      <!-- Terminal Émulation Cisco IOS (Vérification des routes) -->
+      <div class="console-wrapper">
+        <div class="console-header">
+          <div class="console-dot" style="background-color: #ff5f56;"></div>
+          <div class="console-dot" style="background-color: #ffbd2e;"></div>
+          <div class="console-dot" style="background-color: #27c93f;"></div>
+          <span class="console-title">Routeur-Principal# show ip route</span>
+        </div>
+        <pre class="console-block"><code>Gateway of last resort is not set
+
+     192.168.10.0/24 is variably subnetted, 3 subnets, 2 masks
+C       192.168.10.0/26 is directly connected, GigabitEthernet0/0.10
+L       192.168.10.62/32 is directly connected, GigabitEthernet0/0.10
+C       192.168.10.64/26 is directly connected, GigabitEthernet0/0.20
+L       192.168.10.126/32 is directly connected, GigabitEthernet0/0.20
+C       192.168.10.128/25 is directly connected, GigabitEthernet0/0.30</code></pre>
+      </div>
+
+      <p class="apropos-texte" style="margin-top: 32px;">
+        <strong>Incident résolu durant le déploiement :</strong> Lors de la Phase 2, un défaut d'encapsulation <code>dot1Q</code> sur la sous-interface G0/0.30 empêchait la liaison Trunk de relayer les requêtes du serveur DHCP vers le VLAN Invités. L'analyse des trames via le mode simulation de Packet Tracer a permis d'identifier le paquet mal étiqueté et de corriger la ligne de configuration manquante.
+      </p>
+
+      <!-- Capture d'écran ou vidéo de démonstration du test de ping final -->
+      <div class="media-container">
+        <div class="console-wrapper" style="margin: 0;">
+          <div class="console-header">
+            <span class="console-title">Invite-PC_Terminal (Test d'isolation réussi)</span>
+          </div>
+          <pre class="console-block" style="color: #ffbd2e;"><code>PC-Invite:\> ping 192.168.10.1 (Tentative vers zone Admin)
+
+Pinging 192.168.10.1 with 32 bytes of data:
+Request timed out.
+Request timed out.
+
+Ping statistics for 192.168.10.1:
+    Packets: Sent = 2, Received = 0, Lost = 2 (100% loss)
+    --> Flux correctement bloqué par l'ACL 101 du Routeur.</code></pre>
+        </div>
+        <p class="media-caption">Rapport de test d'étanchéité réseau (Pare-feu / ACL logique).</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="projet-footer">
+    <a href="index.html" class="btn-retour">← Retour à la page d'accueil</a>
+  </footer>
+<script src="script.js"></script>
+</body>
+</html>

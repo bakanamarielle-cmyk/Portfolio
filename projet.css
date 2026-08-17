@@ -1,0 +1,323 @@
+/* Intégration harmonieuse avec ton CSS principal */
+.projet-hero {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 160px 64px 60px;
+}
+
+.projet-section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 60px 64px;
+  border-top: 1px solid rgba(184, 168, 152, 0.08);
+}
+
+.projet-liste {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px 0;
+}
+
+.projet-liste li {
+  position: relative;
+  padding-left: 20px;
+  line-height: 2;
+  color: #7a7168;
+  margin-bottom: 12px;
+}
+
+.projet-liste li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: #9c6b4a;
+}
+
+/* Style Terminal / Ligne de commande réaliste */
+.console-wrapper {
+  background-color: #121314;
+  border: 1px solid rgba(184, 168, 152, 0.1);
+  border-radius: 4px;
+  margin: 24px 0;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.console-header {
+  background-color: rgba(42, 43, 46, 0.5);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px solid rgba(184, 168, 152, 0.06);
+}
+
+.console-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #7a7168;
+}
+
+.console-title {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #7a7168;
+  margin-left: 6px;
+}
+
+.console-block {
+  padding: 20px;
+  margin: 0;
+  overflow-x: auto;
+  color: #a4ef7d; /* Vert console */
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.console-comment {
+  color: #7a7168;
+  font-style: italic;
+}
+
+/* Conteneurs pour les captures d'écran, vidéos ou GIFs */
+.media-container {
+  width: 100%;
+  margin: 24px 0;
+}
+
+.projet-media {
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  border: 1px solid rgba(184, 168, 152, 0.12);
+  display: block;
+}
+
+.media-caption {
+  font-size: 11px;
+  color: #7a7168;
+  margin-top: 10px;
+  font-style: italic;
+}
+
+/* Téléchargement et Pied de page */
+.action-box {
+  background-color: rgba(61, 53, 48, 0.2);
+  border: 1px solid rgba(184, 168, 152, 0.08);
+  padding: 32px;
+  text-align: center;
+  margin-top: 40px;
+}
+
+.btn-action {
+  display: inline-block;
+  color: #1c1d1f;
+  background-color: #9c6b4a;
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  font-weight: bold;
+  transition: opacity 0.2s;
+  margin-top: 16px;
+}
+
+.btn-action:hover {
+  opacity: 0.9;
+}
+
+.projet-footer {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 64px 100px;
+  text-align: left;
+}
+
+.btn-retour {
+  color: #7a7168;
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(184, 168, 152, 0.2);
+  padding-bottom: 4px;
+}
+
+.btn-retour:hover {
+  color: #d6c9b8;
+  border-color: #9c6b4a;
+}
+/* Grille d'affichage des fichiers .PKT */
+.labs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.lab-card {
+  background-color: rgba(42, 43, 46, 0.4);
+  border: 1px solid rgba(184, 168, 152, 0.08);
+  padding: 24px;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.lab-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  color: #e8ddd0;
+  margin: 12px 0 8px 0;
+}
+
+.lab-card p {
+  font-size: 12px;
+  color: #7a7168;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.lab-status {
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #9c6b4a;
+  background-color: rgba(156, 107, 74, 0.1);
+  padding: 4px 8px;
+  display: inline-block;
+  align-self: flex-start;
+}
+
+.btn-lab-download {
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  color: #d6c9b8;
+  text-decoration: none;
+  border: 1px solid rgba(184, 168, 152, 0.15);
+  padding: 10px 14px;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.btn-lab-download:hover {
+  background-color: #9c6b4a;
+  color: #1c1d1f;
+  border-color: #9c6b4a;
+}
+
+/* Design Pro du Tableau d'adressage IP */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  margin: 24px 0;
+  border: 1px solid rgba(184, 168, 152, 0.08);
+}
+
+.network-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  text-align: left;
+  min-width: 600px;
+}
+
+.network-table th {
+  background-color: rgba(42, 43, 46, 0.6);
+  color: #e8ddd0;
+  padding: 14px 16px;
+  font-weight: normal;
+  border-bottom: 1px solid rgba(184, 168, 152, 0.15);
+}
+
+.network-table td {
+  padding: 14px 16px;
+  color: #cec2b4;
+  border-bottom: 1px solid rgba(184, 168, 152, 0.06);
+}
+
+.network-table tr:hover td {
+  background-color: rgba(61, 53, 48, 0.2);
+}
+
+.table-tag {
+  color: #9c6b4a;
+  font-weight: bold;
+}
+
+/* Style pour indiquer que l'image est cliquable */
+.projet-media {
+  cursor: zoom-in;
+  transition: opacity 0.2s;
+}
+
+.projet-media:hover {
+  opacity: 0.9;
+}
+
+/* Le conteneur plein écran (Modale) */
+.image-viewer {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  padding-top: 60px;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(28, 29, 31, 0.98); /* Reprend le fond sombre du site */
+}
+
+/* L'image à l'intérieur du zoom */
+.viewer-content {
+  margin: auto;
+  display: block;
+  width: 90%;
+  max-width: 1100px;
+  animation: zoomAnimation 0.25s ease-out;
+}
+
+@keyframes zoomAnimation {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Bouton de fermeture (la croix) */
+.viewer-close {
+  position: absolute;
+  top: 20px;
+  right: 35px;
+  color: #cec2b4;
+  font-size: 40px;
+  font-weight: 300;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.viewer-close:hover {
+  color: #9c6b4a;
+}
+
+/* Sur mobile, on permet le zoom tactile natif du téléphone */
+@media only screen and (max-width: 768px){
+  .viewer-content {
+    width: 100%;
+    padding: 0 10px;
+  }
+}
+
+
+
+@media(max-width: 768px) {
+  .projet-hero, .projet-section, .projet-footer {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}

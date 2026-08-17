@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avant de continuer — Marielle Bakana</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <nav class="nav">
+    <a href="../index.html" class="nav-logo">Bkn.dev</a>
+  </nav>
+
+  <main class="qr-page">
+    <div class="qr-carte reveal">
+      <p class="hero-tag">Scan depuis le CV</p>
+      <h1 class="section-titre qr-titre">Avant de<br>continuer.</h1>
+
+      <p class="apropos-texte">
+        Vous venez de scanner le QR code présent sur mon CV. Avant de vous envoyer vers mon portfolio, un petit mot de prévention.
+      </p>
+
+      <div class="qr-alerte">
+        <p class="qr-alerte-label">À savoir sur les QR codes</p>
+        <p class="qr-alerte-texte">
+          Un QR code peut mener n'importe où, y compris vers un site frauduleux, sans qu'on le voie venir. Avant de scanner un code inconnu, vérifiez l'adresse qui s'affiche, méfiez-vous d'un autocollant posé par-dessus un code d'origine, et évitez de rentrer des informations sensibles juste après.
+        </p>
+      </div>
+
+      <div class="qr-destination">
+        <span class="qr-destination-label">Destination</span>
+        <span class="qr-destination-valeur">Mon portfolio</span>
+      </div>
+
+      <a href="../index.html" class="hero-cta qr-bouton">Accéder au portfolio →</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 Marielle Bakana</span>
+  </footer>
+
+  <script>
+    // même petite animation d'apparition que sur le reste du site
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('active'));
+  </script>
+</body>
+</html>

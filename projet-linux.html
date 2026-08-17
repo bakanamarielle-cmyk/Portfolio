@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Déploiement Serveur Linux - Portfolio</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projet.css">
+</head>
+<body>
+
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">Bkn.dev</a>
+    <ul class="nav-liens">
+      <li><a href="index.html#projets">← Retour</a></li>
+    </ul>
+  </nav>
+
+  <header class="projet-hero">
+    <p class="hero-tag">Administration Système</p>
+    <h1 class="section-titre">Déploiement d’un serveur web Linux</h1>
+    <p class="apropos-texte" style="max-width: 700px;">
+      Initialisation d'une machine virtuelle Debian minimale sans interface graphique, hébergement via le serveur Nginx, durcissement réseau par pare-feu et supervision applicative.
+    </p>
+  </header>
+
+  <main>
+    <section class="projet-section">
+      <p class="section-label">01 / Hébergement Applicatif</p>
+      <h2 class="projet-titre" style="font-size: 32px; margin-bottom: 16px;">Installation et configuration de Nginx</h2>
+      <ul class="projet-liste">
+        <li>Administration système en ligne de commande pure (CLI) sur noyau Linux Debian.</li>
+        <li>Déploiement opérationnel du service Nginx et personnalisation fine des pages d'index.</li>
+      </ul>
+
+      <!-- Terminal Linux : Nginx Status -->
+      <div class="console-wrapper">
+        <div class="console-header">
+          <div class="console-dot" style="background-color: #ff5f56;"></div>
+          <div class="console-dot" style="background-color: #ffbd2e;"></div>
+          <div class="console-dot" style="background-color: #27c93f;"></div>
+          <span class="console-title">root@debian-srv:~#</span>
+        </div>
+        <pre class="console-block"><code># systemctl status nginx
+● nginx.service - A high performance web server and a reverse proxy server
+   Loaded: loaded (/lib/systemd/system/nginx.service; enabled; vendor preset: enabled)
+   Active: active (running) since Fri 2026-06-12 14:22:01 CEST; 1h ago
+ Main PID: 4022 (nginx)</code></pre>
+      </div>
+    </section>
+
+    <section class="projet-section">
+      <p class="section-label">02 / Sécurité Réseau</p>
+      <h2 class="projet-titre" style="font-size: 32px; margin-bottom: 16px;">Durcissement via le pare-feu UFW</h2>
+      <p class="apropos-texte">
+        Mise en place d'une politique globale restrictive sur le trafic entrant afin de n'autoriser que les flux indispensables à la production.
+      </p>
+
+      <!-- Terminal Linux : UFW Status -->
+      <div class="console-wrapper">
+        <div class="console-header">
+          <div class="console-dot"></div><div class="console-dot"></div><div class="console-dot"></div>
+          <span class="console-title">root@debian-srv:~#</span>
+        </div>
+        <pre class="console-block"><code># ufw status verbose
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+
+To                         Action      From
+--                         ------      ----
+22/tcp (SSH)               ALLOW IN    Anywhere
+80/tcp (HTTP)              ALLOW IN    Anywhere</code></pre>
+      </div>
+    </section>
+
+    <section class="projet-section">
+      <p class="section-label">03 / Métriques & Performance</p>
+      <h2 class="projet-titre" style="font-size: 32px; margin-bottom: 16px;">Supervision système en temps réel avec htop</h2>
+      <p class="apropos-texte">
+        Analyse active de la consommation de la mémoire vive, de la charge globale du processeur et suivi régulier des processus Nginx actifs pour prévenir les goulets d'étranglement.
+      </p>
+
+      <div class="media-container">
+        <img src="files/supervision-htop.png" alt="Supervision Linux avec Htop" class="projet-media">
+        <p class="media-caption">Figure 3.0 : Interface d'analyse des ressources matérielles via htop CLI.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="projet-footer">
+    <a href="index.html" class="btn-retour">← Retour à la page d'accueil</a>
+  </footer>
+
+   <!-- Conteneur plein écran pour le zoom (Masqué par défaut) -->
+<div id="image-viewer" class="image-viewer">
+  <span class="viewer-close">&times;</span>
+  <img class="viewer-content" id="viewer-img" alt="Zoom schéma technique">
+</div>
+
+  <script src="script.js"></script>
+</body>
+</html>

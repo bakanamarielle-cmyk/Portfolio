@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stage — Systèmes, Réseaux & Sécurité - Portfolio</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projet.css">
+</head>
+<body>
+
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">Bkn.dev</a>
+    <ul class="nav-liens">
+      <li><a href="index.html#experience">← Retour</a></li>
+    </ul>
+  </nav>
+
+  <header class="projet-hero">
+    <p class="hero-tag">Stage — Systèmes, Réseaux & Sécurité</p>
+    <h1 class="section-titre" style="font-size: 64px;">GCS Imagerie Médicale · Santé Pôle 77</h1>
+    <p class="apropos-texte" style="max-width: 800px;">
+      Quelques captures prises sur le terrain pendant le stage : support aux utilisateurs, logiciels métiers de l'imagerie médicale, et remise en service d'un poste de travail.
+    </p>
+  </header>
+
+  <main>
+
+    <!-- SECTION 1 : SUPPORT ET LOGICIELS METIERS -->
+    <section class="projet-section">
+      <p class="section-label">01 / Support & logiciels métiers</p>
+      <h2 class="projet-titre" style="font-size: 32px; margin-bottom: 16px;">Assistance au quotidien, entre RIS, CPS et GLPI</h2>
+      <p class="apropos-texte">
+        Une bonne partie du stage tournait autour du support de premier niveau : suivi des tickets sur GLPI, et prise en main des logiciels utilisés par les équipes d'imagerie au quotidien.
+      </p>
+
+      <div class="media-container">
+        <img src="files/stage-glpi-tickets.jpg" alt="Liste de tickets GLPI" class="projet-media">
+        <p class="media-caption">Suivi des tickets d'incidents dans GLPI.</p>
+      </div>
+
+      <div class="media-container">
+        <img src="files/stage-ris-planning.jpg" alt="Logiciel métier RIS, planning du jour" class="projet-media">
+        <p class="media-caption">Le RIS (logiciel métier d'imagerie), utilisé pour suivre les rendez-vous et dossiers patients.</p>
+      </div>
+
+      <div class="media-container">
+        <img src="files/stage-cps-gestion.jpg" alt="Logiciel de gestion de carte CPS" class="projet-media">
+        <p class="media-caption">Gestion de la carte de professionnel de santé (CPS) via le logiciel dédié.</p>
+      </div>
+
+      <div class="media-container">
+        <img src="files/stage-gpupdate.jpg" alt="Commande gpupdate force dans l'invite de commandes" class="projet-media">
+        <p class="media-caption">Forçage d'une mise à jour de stratégie de groupe en ligne de commande, un réflexe pour appliquer une GPO sans attendre le cycle automatique.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 2 : REMISE EN SERVICE D'UN POSTE -->
+    <section class="projet-section">
+      <p class="section-label">02 / Remise en service d'un poste</p>
+      <h2 class="projet-titre" style="font-size: 32px; margin-bottom: 16px;">Ouverture du boîtier et réinstallation de Windows</h2>
+      <p class="apropos-texte">
+        Sur un poste plus ancien, il a fallu ouvrir la tour pour vérifier le matériel, puis repartir sur une installation propre de Windows. Le tout ne s'est pas passé sans accroc, ce qui a demandé un peu de dépannage côté BIOS/UEFI.
+      </p>
+
+      <div class="media-container">
+        <img src="files/stage-tour-ouverte.jpg" alt="Tour Dell ouverte pour vérification matérielle" class="projet-media">
+        <p class="media-caption">Ouverture du boîtier pour inspecter le matériel avant réinstallation.</p>
+      </div>
+
+      <div class="media-container">
+        <img src="files/stage-carte-mere.jpg" alt="Vue rapprochée de la carte mère" class="projet-media">
+        <p class="media-caption">Vue de la carte mère et des composants internes.</p>
+      </div>
+
+      <div class="media-container">
+        <img src="files/stage-erreur-legacyrom.jpg" alt="Erreur : Legacy Option ROMs non autorisées si Secure Boot est activé" class="projet-media">
+        <p class="media-caption">Premier blocage : impossible d'activer le mode Legacy tant que le Secure Boot reste actif.</p>
+      </div>
+
+      <div class="media-container">
+        <img src="files/stage-bios-secureboot.jpg" alt="Réglage Secure Boot dans le BIOS" class="projet-media">
+        <p class="media-caption">Désactivation du Secure Boot dans le BIOS pour débloquer le démarrage en mode Legacy.</p>
+      </div>
+
+      <div class="media-container">
+        <img src="files/stage-boot-sequence.jpg" alt="Ordre de démarrage dans le BIOS" class="projet-media">
+        <p class="media-caption">Vérification de l'ordre de démarrage, clé USB en tête de liste.</p>
+      </div>
+
+      <div class="media-container">
+        <img src="files/stage-boot-menu.jpg" alt="Menu de démarrage au boot" class="projet-media">
+        <p class="media-caption">Le menu de boot, une fois la config prête à lancer l'installation.</p>
+      </div>
+
+      <div class="media-container">
+        <img src="files/stage-install-windows.jpg" alt="Installation de Windows 10 en cours" class="projet-media">
+        <p class="media-caption">L'installation de Windows 10 qui démarre enfin.</p>
+      </div>
+
+      <div class="media-container">
+        <img src="files/stage-pilote-manquant.jpg" alt="Erreur pilote non détecté pendant l'installation" class="projet-media">
+        <p class="media-caption">Deuxième blocage en cours de route : pilote de périphérique manquant, à charger manuellement pour continuer.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="projet-footer">
+    <a href="index.html#experience" class="btn-retour">← Retour à la page d'accueil</a>
+  </footer>
+
+  <!-- Zoom plein écran sur clic, comme sur les pages projets -->
+  <div id="image-viewer" class="image-viewer">
+    <span class="viewer-close">&times;</span>
+    <img class="viewer-content" id="viewer-img" alt="Zoom capture stage">
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
